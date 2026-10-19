@@ -3,64 +3,61 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardController;
 
 /*
 |--------------------------------------------------------------------------
 | Web Routes - KOS Sistem Laporan
 |--------------------------------------------------------------------------
-| Sesuai SPEC.md Bagian 8.1 (Rute Publik)
+| Sesuai SPEC.md Bagian 8
 */
 
-// 1. Landing Page (Beranda)
+// =========================================================================
+// 8.1 Publik
+// =========================================================================
 Route::get('/', [BerandaController::class, 'index'])->name('beranda');
 
-// 2. Login
-Route::get('/login', [AuthController::class, 'formLogin'])->name('login');
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'formLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.proses');
+    Route::get('/registrasi', [AuthController::class, 'formRegistrasi'])->name('registrasi');
+    Route::post('/registrasi', [AuthController::class, 'registrasi'])->name('registrasi.proses');
+});
 
-// 3. Registrasi Penghuni
-Route::get('/registrasi', [AuthController::class, 'formRegistrasi'])->name('registrasi');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
 
-// Route Logout sementara (akan difungsikan penuh di Tahap 4)
-Route::post('/logout', function () {
-    return redirect('/login')->with('sukses', 'Anda telah berhasil keluar dari akun.');
-})->name('logout');
+// Pengalihan umum /dashboard sesuai peran yang login
+Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard')->middleware('auth');
 
-/*
-|--------------------------------------------------------------------------
-| Route Percobaan / Demo (Tahap 2 & Pengujian Komponen)
-|--------------------------------------------------------------------------
-*/
+// =========================================================================
+// 8.2 Penghuni (Prefix /penghuni, Middleware: auth, role:penghuni)
+// =========================================================================
+Route::prefix('penghuni')->middleware(['auth', 'role:penghuni'])->name('penghuni.')->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'penghuni'])->name('dashboard');
+});
+
+// =========================================================================
+// 8.3 Admin (Prefix /admin, Middleware: auth, role:admin)
+// =========================================================================
+Route::prefix('admin')->middleware(['auth', 'role:admin'])->name('admin.')->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'admin'])->name('dashboard');
+});
+
+// =========================================================================
+// 8.4 Teknisi (Prefix /teknisi, Middleware: auth, role:teknisi)
+// =========================================================================
+Route::prefix('teknisi')->middleware(['auth', 'role:teknisi'])->name('teknisi.')->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'teknisi'])->name('dashboard');
+});
+
+// =========================================================================
+// Rute Percobaan / Demo Tahap 2 & Halaman Galat
+// =========================================================================
 Route::prefix('demo')->group(function () {
-    Route::get('/penghuni', function () {
-        return view('demo.peran', [
-            'peran' => 'penghuni',
-            'nama'  => 'Jian (Penghuni A-101)'
-        ]);
-    });
-
-    Route::get('/admin', function () {
-        return view('demo.peran', [
-            'peran' => 'admin',
-            'nama'  => 'Admin Kos'
-        ]);
-    });
-
-    Route::get('/teknisi', function () {
-        return view('demo.peran', [
-            'peran' => 'teknisi',
-            'nama'  => 'Agus (Teknisi Listrik/AC)'
-        ]);
-    });
-
-    Route::get('/tamu', function () {
-        return view('demo.tamu');
-    });
-
-    Route::get('/403', function () {
-        return response()->view('errors.403', [], 403);
-    });
-
-    Route::get('/404', function () {
-        return response()->view('errors.404', [], 404);
-    });
+    Route::get('/penghuni', fn () => view('demo.peran', ['peran' => 'penghuni', 'nama' => 'Jian (Penghuni A-101)']));
+    Route::get('/admin', fn () => view('demo.peran', ['peran' => 'admin', 'nama' => 'Admin Kos']));
+    Route::get('/teknisi', fn () => view('demo.peran', ['peran' => 'teknisi', 'nama' => 'Agus (Teknisi Listrik/AC)']));
+    Route::get('/tamu', fn () => view('demo.tamu'));
+    Route::get('/403', fn () => response()->view('errors.403', [], 403));
+    Route::get('/404', fn () => response()->view('errors.404', [], 404));
 });
