@@ -1,26 +1,33 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\BerandaController;
+use App\Http\Controllers\AuthController;
 
 /*
 |--------------------------------------------------------------------------
 | Web Routes - KOS Sistem Laporan
 |--------------------------------------------------------------------------
+| Sesuai SPEC.md Bagian 8.1 (Rute Publik)
 */
 
-// Halaman Beranda / Landing (diarahkan ke demo penghuni untuk pengujian Tahap 2)
-Route::get('/', function () {
-    return redirect('/demo/penghuni');
-});
+// 1. Landing Page (Beranda)
+Route::get('/', [BerandaController::class, 'index'])->name('beranda');
 
-// Route Logout sementara agar modal logout bekerja tanpa error
+// 2. Login
+Route::get('/login', [AuthController::class, 'formLogin'])->name('login');
+
+// 3. Registrasi Penghuni
+Route::get('/registrasi', [AuthController::class, 'formRegistrasi'])->name('registrasi');
+
+// Route Logout sementara (akan difungsikan penuh di Tahap 4)
 Route::post('/logout', function () {
-    return redirect('/demo/tamu')->with('sukses', 'Anda telah berhasil keluar dari akun (simulasi logout).');
+    return redirect('/login')->with('sukses', 'Anda telah berhasil keluar dari akun.');
 })->name('logout');
 
 /*
 |--------------------------------------------------------------------------
-| Route Percobaan / Demo Tahap 2 (Memverifikasi Tema dan Sidebar Tiap Peran)
+| Route Percobaan / Demo (Tahap 2 & Pengujian Komponen)
 |--------------------------------------------------------------------------
 */
 Route::prefix('demo')->group(function () {

@@ -14,10 +14,14 @@
     
     @stack('styles')
 </head>
-<body class="layout-tamu">
-    <div class="tamu-container">
-        @yield('content')
-    </div>
+<body class="layout-tamu @yield('body_class')">
+    @if (trim($__env->yieldContent('content_raw')))
+        @yield('content_raw')
+    @else
+        <div class="tamu-container">
+            @yield('content')
+        </div>
+    @endif
 
     <!-- Bootstrap 5 JS Bundle Lokal (SPEC.md Bagian 2.1) -->
     <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
