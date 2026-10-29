@@ -34,6 +34,10 @@ Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard
 // =========================================================================
 Route::prefix('penghuni')->middleware(['auth', 'role:penghuni'])->name('penghuni.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'penghuni'])->name('dashboard');
+    Route::get('/laporan/buat', [\App\Http\Controllers\LaporanController::class, 'buat'])->name('laporan.buat');
+    Route::post('/laporan', [\App\Http\Controllers\LaporanController::class, 'simpan'])->name('laporan.simpan');
+    Route::get('/laporan', [\App\Http\Controllers\LaporanController::class, 'indexPenghuni'])->name('laporan.index');
+    Route::get('/laporan/{laporan}', [\App\Http\Controllers\LaporanController::class, 'showPenghuni'])->name('laporan.show');
 });
 
 // =========================================================================
@@ -41,6 +45,13 @@ Route::prefix('penghuni')->middleware(['auth', 'role:penghuni'])->name('penghuni
 // =========================================================================
 Route::prefix('admin')->middleware(['auth', 'role:admin'])->name('admin.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'admin'])->name('dashboard');
+    Route::get('/laporan', [\App\Http\Controllers\LaporanController::class, 'indexAdmin'])->name('laporan.index');
+    Route::get('/laporan/{laporan}', [\App\Http\Controllers\LaporanController::class, 'showAdmin'])->name('laporan.show');
+    Route::post('/laporan/{laporan}/verifikasi', [\App\Http\Controllers\LaporanController::class, 'verifikasi'])->name('laporan.verifikasi');
+    Route::post('/laporan/{laporan}/tolak', [\App\Http\Controllers\LaporanController::class, 'tolak'])->name('laporan.tolak');
+    Route::post('/laporan/{laporan}/prioritas', [\App\Http\Controllers\LaporanController::class, 'prioritas'])->name('laporan.prioritas');
+    Route::post('/laporan/{laporan}/status', [\App\Http\Controllers\LaporanController::class, 'ubahStatus'])->name('laporan.status');
+    Route::post('/laporan/{laporan}/tugaskan', [\App\Http\Controllers\LaporanController::class, 'tugaskan'])->name('laporan.tugaskan');
 });
 
 // =========================================================================
@@ -48,7 +59,21 @@ Route::prefix('admin')->middleware(['auth', 'role:admin'])->name('admin.')->grou
 // =========================================================================
 Route::prefix('teknisi')->middleware(['auth', 'role:teknisi'])->name('teknisi.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'teknisi'])->name('dashboard');
+    Route::get('/tugas', [\App\Http\Controllers\PerbaikanController::class, 'index'])->name('tugas.index');
+    Route::get('/tugas/{laporan}', [\App\Http\Controllers\PerbaikanController::class, 'show'])->name('tugas.show');
+    Route::post('/tugas/{laporan}/mulai', [\App\Http\Controllers\PerbaikanController::class, 'mulai'])->name('tugas.mulai');
+    Route::get('/tugas/{laporan}/pekerjaan', [\App\Http\Controllers\PerbaikanController::class, 'pekerjaan'])->name('tugas.pekerjaan');
+    Route::post('/tugas/{laporan}/catatan', [\App\Http\Controllers\PerbaikanController::class, 'simpanCatatan'])->name('tugas.catatan');
+    Route::post('/tugas/{laporan}/selesai', [\App\Http\Controllers\PerbaikanController::class, 'selesai'])->name('tugas.selesai');
+    Route::get('/riwayat', [\App\Http\Controllers\PerbaikanController::class, 'riwayat'])->name('riwayat');
 });
+
+// =========================================================================
+// 8.5 Notifikasi (Semua peran yang login)
+// =========================================================================
+Route::post('/notifikasi/{notifikasi}/baca', [\App\Http\Controllers\NotifikasiController::class, 'baca'])
+    ->name('notifikasi.baca')
+    ->middleware('auth');
 
 // =========================================================================
 // Rute Percobaan / Demo Tahap 2 & Halaman Galat

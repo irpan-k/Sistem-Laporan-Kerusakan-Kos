@@ -721,3 +721,195 @@ h1, .h1 {
         padding: 1.25rem 1rem;
     }
 }
+
+/* ==========================================================================
+   Timeline Riwayat Status & Stepper (SPEC.md Bagian 10.4 Poin 7 & 22)
+   ========================================================================== */
+.timeline-kos {
+    position: relative;
+    padding-left: 2.2rem;
+    margin: 1.25rem 0;
+}
+
+.timeline-kos::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background-color: var(--border-kartu);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 1.4rem;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -2.2rem;
+    top: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    border: 3px solid var(--border-kartu);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+.timeline-item.active .timeline-dot {
+    border-color: var(--btn-utama);
+    background-color: var(--btn-utama);
+    box-shadow: 0 0 0 3px rgba(217, 138, 58, 0.25);
+}
+
+.timeline-item.completed .timeline-dot {
+    border-color: var(--sidebar-bg);
+    background-color: var(--sidebar-bg);
+}
+
+.timeline-item.rejected .timeline-dot {
+    border-color: var(--status-ditolak-bg);
+    background-color: var(--status-ditolak-bg);
+}
+
+.timeline-item.faded {
+    opacity: 0.45;
+}
+
+.timeline-content {
+    background-color: rgba(253, 246, 238, 0.7);
+    border: 1px solid var(--border-kartu);
+    border-radius: 8px;
+    padding: 0.85rem 1.1rem;
+}
+
+/* Stepper Horizontal Pekerjaan Teknisi */
+.stepper-kos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    margin: 1.5rem 0 2rem 0;
+}
+
+.stepper-kos::before {
+    content: '';
+    position: absolute;
+    top: 18px;
+    left: 15%;
+    right: 15%;
+    height: 3px;
+    background-color: var(--border-kartu);
+    z-index: 0;
+}
+
+.stepper-step {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+}
+
+.stepper-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    border: 3px solid var(--border-kartu);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--teks-muted);
+    margin-bottom: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.stepper-step.active .stepper-circle {
+    border-color: var(--btn-utama);
+    background-color: var(--btn-utama);
+    color: #FFFFFF;
+    box-shadow: 0 0 0 4px rgba(217, 138, 58, 0.25);
+}
+
+.stepper-step.completed .stepper-circle {
+    border-color: var(--sidebar-bg);
+    background-color: var(--sidebar-bg);
+    color: #FFFFFF;
+}
+
+.stepper-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--teks-muted);
+}
+
+.stepper-step.active .stepper-label {
+    color: var(--btn-utama);
+    font-weight: 700;
+}
+
+.stepper-step.completed .stepper-label {
+    color: var(--sidebar-bg);
+    font-weight: 700;
+}
+
+/* Task Cards Teknisi */
+.task-card {
+    background-color: var(--bg-kartu);
+    border: 1px solid var(--border-kartu);
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.task-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(74, 52, 38, 0.08);
+}
+
+/* Pil Filter */
+.filter-pills {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+}
+
+.filter-pill {
+    padding: 0.4rem 1rem;
+    border-radius: 50rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--border-kartu);
+    background-color: #FFFFFF;
+    color: var(--teks-utama);
+    transition: all 0.15s ease;
+}
+
+.filter-pill:hover {
+    background-color: #EAD8C3;
+    color: var(--teks-judul);
+}
+
+.filter-pill.active {
+    background-color: var(--btn-utama);
+    border-color: var(--btn-utama);
+    color: #FFFFFF;
+}
+
