@@ -54,6 +54,19 @@ Route::prefix('admin')->middleware(['auth', 'role:admin'])->name('admin.')->grou
     Route::post('/laporan/{laporan}/prioritas', [\App\Http\Controllers\LaporanController::class, 'prioritas'])->name('laporan.prioritas');
     Route::post('/laporan/{laporan}/status', [\App\Http\Controllers\LaporanController::class, 'ubahStatus'])->name('laporan.status');
     Route::post('/laporan/{laporan}/tugaskan', [\App\Http\Controllers\LaporanController::class, 'tugaskan'])->name('laporan.tugaskan');
+
+    // CRUD Kategori Kerusakan (tanpa show)
+    Route::resource('kategori', \App\Http\Controllers\KategoriController::class)->except(['show']);
+
+    // CRUD Kamar / Unit
+    Route::resource('kamar', \App\Http\Controllers\KamarController::class)->except(['show']);
+
+    // CRUD Teknisi (tanpa destroy dan tanpa show)
+    Route::resource('teknisi', \App\Http\Controllers\TeknisiController::class)->except(['show', 'destroy']);
+
+    // CRUD Penghuni + lihat kamar penghuni
+    Route::get('/penghuni/{penghuni}/kamar', [\App\Http\Controllers\PenghuniController::class, 'kamar'])->name('penghuni.kamar');
+    Route::resource('penghuni', \App\Http\Controllers\PenghuniController::class)->except(['show']);
 });
 
 // =========================================================================
