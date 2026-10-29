@@ -148,6 +148,50 @@ class LaporanController extends Controller
         return view('penghuni.detail-laporan', compact('laporan'));
     }
 
+    /**
+     * Riwayat laporan milik penghuni (Halaman 9, Bagian 10.4).
+     */
+    public function riwayatPenghuni(Request $request)
+    {
+        $penghuni = auth()->user()->penghuni;
+
+        if (! $penghuni) {
+            abort(403, 'Profil penghuni tidak ditemukan.');
+        }
+
+        $query = Laporan::where('penghuni_id', $penghuni->id)
+            ->with(['kategori', 'kamar']);
+
+        // Filter pencarian kode atau judul (masalah)
+        if ($request->filled('q')) {
+            $q = trim($request->q);
+            $query->where(function ($sub) use ($q) {
+                $sub->where('kode_laporan', 'like', "%{$q}%")
+                    ->orWhere('judul', 'like', "%{$q}%");
+            });
+        }
+
+        // Filter kategori
+        if ($request->filled('kategori_id')) {
+            $query->where('kategori_id', $request->kategori_id);
+        }
+
+        // Filter status
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+
+        // Filter tanggal laporan
+        if ($request->filled('tanggal')) {
+            $query->whereDate('tanggal_laporan', $request->tanggal);
+        }
+
+        $laporan = $query->latest('id')->paginate(10)->withQueryString();
+        $kategoriList = Kategori::orderBy('nama_kategori')->get();
+
+        return view('penghuni.riwayat', compact('laporan', 'kategoriList'));
+    }
+
     // =========================================================================
     // Bagian Admin
     // =========================================================================

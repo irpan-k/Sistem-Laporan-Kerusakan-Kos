@@ -161,6 +161,34 @@
                 </div>
             </div>
         @endif
+
+        {{-- Ulasan Kepuasan / Feedback Penghuni bila ada (SPEC.md Bagian 10.4 Halaman 16) --}}
+        @if ($laporan->feedback)
+            <div class="card kos-card mb-4">
+                <div class="card-header kos-card-header d-flex justify-content-between align-items-center">
+                    <span>Feedback & Kepuasan Penghuni</span>
+                    <span class="badge" style="background-color: var(--btn-utama); color: #fff;">{{ $laporan->feedback->rating }} / 5 Bintang</span>
+                </div>
+                <div class="card-body kos-card-body">
+                    <div class="d-flex align-items-center gap-1 mb-2">
+                        @for ($i = 1; $i <= 5; $i++)
+                            <span style="color: {{ $i <= $laporan->feedback->rating ? '#D98A3A' : '#D9C3A5' }}; font-size: 1.35rem;">
+                                &#9733;
+                            </span>
+                        @endfor
+                        <span class="ms-2 fw-bold text-dark fs-6">{{ $laporan->feedback->rating }} dari 5</span>
+                    </div>
+                    <div class="p-3 bg-light rounded border">
+                        <div class="small text-muted mb-1">Komentar Penghuni:</div>
+                        @if ($laporan->feedback->komentar)
+                            <div class="fw-semibold text-dark">"{{ $laporan->feedback->komentar }}"</div>
+                        @else
+                            <div class="small text-muted fst-italic">Penghuni tidak meninggalkan komentar tertulis.</div>
+                        @endif
+                    </div>
+                </div>
+            </div>
+        @endif
     </div>
 
     {{-- Kolom Kanan: Keputusan Admin & Penugasan Teknisi (SPEC.md Bagian 10.4 Poin 16) --}}

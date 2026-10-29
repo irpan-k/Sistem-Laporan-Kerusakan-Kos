@@ -38,6 +38,8 @@ Route::prefix('penghuni')->middleware(['auth', 'role:penghuni'])->name('penghuni
     Route::post('/laporan', [\App\Http\Controllers\LaporanController::class, 'simpan'])->name('laporan.simpan');
     Route::get('/laporan', [\App\Http\Controllers\LaporanController::class, 'indexPenghuni'])->name('laporan.index');
     Route::get('/laporan/{laporan}', [\App\Http\Controllers\LaporanController::class, 'showPenghuni'])->name('laporan.show');
+    Route::get('/riwayat', [\App\Http\Controllers\LaporanController::class, 'riwayatPenghuni'])->name('riwayat');
+    Route::post('/laporan/{laporan}/feedback', [\App\Http\Controllers\FeedbackController::class, 'simpan'])->name('laporan.feedback');
 });
 
 // =========================================================================

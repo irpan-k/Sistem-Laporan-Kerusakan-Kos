@@ -249,15 +249,147 @@
                     @endif
                 </div>
 
-                {{-- Status Selesai / Feedback Placeholder --}}
+                {{-- Status Selesai & Feedback (SPEC.md Bagian 6.7 & Bagian 10.4 Halaman 7 & 8) --}}
                 @if ($laporan->status === \App\Support\StatusLaporan::SELESAI)
-                    <div class="mt-4 p-3 rounded text-center border" style="background-color: #F8EFE4; border-color: var(--btn-aksen) !important;">
-                        <div class="fw-bold" style="color: var(--teks-judul);">Perbaikan Telah Selesai</div>
-                        <div class="small text-muted mb-2">Terima kasih atas laporan Anda. Fasilitas telah selesai diperbaiki oleh teknisi.</div>
+                    <div class="mt-4 p-3 rounded border" style="background-color: #F8EFE4; border-color: var(--btn-aksen) !important;">
+                        <div class="fw-bold mb-1" style="color: var(--teks-judul);">Perbaikan Telah Selesai</div>
+                        
+                        @if ($laporan->feedback)
+                            <div class="text-muted small mb-2">Ulasan kepuasan Anda telah tersimpan:</div>
+                            <div class="p-3 bg-white rounded border mb-2">
+                                <div class="d-flex align-items-center gap-1 mb-2">
+                                    @for ($i = 1; $i <= 5; $i++)
+                                        <span style="color: {{ $i <= $laporan->feedback->rating ? '#D98A3A' : '#D9C3A5' }}; font-size: 1.25rem;">
+                                            &#9733;
+                                        </span>
+                                    @endfor
+                                    <span class="ms-2 fw-bold text-dark">{{ $laporan->feedback->rating }} / 5</span>
+                                </div>
+                                @if ($laporan->feedback->komentar)
+                                    <div class="small text-muted fst-italic">
+                                        "{{ $laporan->feedback->komentar }}"
+                                    </div>
+                                @else
+                                    <div class="small text-muted fst-italic">Tidak ada komentar tertulis.</div>
+                                @endif
+                            </div>
+                        @else
+                            <div class="small text-muted mb-3">Fasilitas telah selesai diperbaiki oleh teknisi. Bagaimana penilaian Anda atas perbaikannya?</div>
+                            <button type="button" class="btn btn-utama w-100 py-2" data-bs-toggle="modal" data-bs-target="#modalFeedback">
+                                &#9733; Beri Feedback
+                            </button>
+                        @endif
                     </div>
                 @endif
             </div>
         </div>
     </div>
 </div>
+
+{{-- Modal Feedback (SPEC.md Bagian 10.4 Halaman 8) --}}
+@if ($laporan->status === \App\Support\StatusLaporan::SELESAI && !$laporan->feedback)
+<div class="modal fade" id="modalFeedback" tabindex="-1" aria-labelledby="modalFeedbackLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="background-color: var(--bg-kartu); border: 1px solid var(--border-kartu); border-radius: 12px;">
+            <div class="modal-header border-bottom" style="border-color: var(--border-kartu) !important;">
+                <h5 class="modal-title fw-bold" id="modalFeedbackLabel" style="color: var(--teks-judul);">
+                    Feedback Laporan {{ $laporan->kode_laporan }}
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <form action="{{ route('penghuni.laporan.feedback', $laporan->id) }}" method="POST">
+                @csrf
+                <div class="modal-body p-4 text-center">
+                    <p class="mb-3 fw-semibold" style="color: var(--teks-judul); font-size: 1.05rem;">
+                        Seberapa puas perbaikannya?
+                    </p>
+
+                    {{-- Pilihan 5 Bintang --}}
+                    <div class="d-flex justify-content-center gap-2 mb-3 star-rating-container" id="starContainer">
+                        @for ($i = 1; $i <= 5; $i++)
+                            <input type="radio" name="rating" id="star{{ $i }}" value="{{ $i }}" class="d-none" required {{ old('rating') == $i ? 'checked' : ($i === 5 ? 'checked' : '') }}>
+                            <label for="star{{ $i }}" class="star-label fs-1 cursor-pointer" data-star="{{ $i }}" style="cursor: pointer; color: #D98A3A; user-select: none;">
+                                &#9733;
+                            </label>
+                        @endfor
+                    </div>
+                    @error('rating')
+                        <div class="text-danger small mb-2">{{ $message }}</div>
+                    @enderror
+
+                    {{-- Kotak Komentar --}}
+                    <div class="text-start mt-3">
+                        <label for="komentar" class="form-label small">Komentar <span class="text-muted fw-normal">(Opsional, Maks. 500 karakter)</span></label>
+                        <textarea name="komentar" id="komentar" rows="3" class="form-control" 
+                                  placeholder="Tulis komentar...">{{ old('komentar') }}</textarea>
+                        @error('komentar')
+                            <div class="text-danger small mt-1">{{ $message }}</div>
+                        @enderror
+                    </div>
+                </div>
+                <div class="modal-footer border-top d-flex justify-content-end gap-2" style="border-color: var(--border-kartu) !important;">
+                    <button type="button" class="btn btn-sekunder" data-bs-dismiss="modal">
+                        Batal
+                    </button>
+                    <button type="submit" class="btn btn-utama px-4">
+                        Kirim Feedback
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@endif
 @endsection
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const stars = document.querySelectorAll('.star-label');
+    const radios = document.querySelectorAll('input[name="rating"]');
+
+    function updateStars(val) {
+        stars.forEach(star => {
+            const starVal = parseInt(star.getAttribute('data-star'));
+            if (starVal <= val) {
+                star.style.color = '#D98A3A';
+            } else {
+                star.style.color = '#D9C3A5';
+            }
+        });
+    }
+
+    // Set initial display
+    const checkedRadio = document.querySelector('input[name="rating"]:checked');
+    if (checkedRadio) {
+        updateStars(parseInt(checkedRadio.value));
+    }
+
+    stars.forEach(star => {
+        star.addEventListener('click', function () {
+            const val = parseInt(this.getAttribute('data-star'));
+            const targetRadio = document.getElementById('star' + val);
+            if (targetRadio) {
+                targetRadio.checked = true;
+                updateStars(val);
+            }
+        });
+
+        star.addEventListener('mouseenter', function () {
+            const val = parseInt(this.getAttribute('data-star'));
+            updateStars(val);
+        });
+    });
+
+    const starContainer = document.getElementById('starContainer');
+    if (starContainer) {
+        starContainer.addEventListener('mouseleave', function () {
+            const activeRadio = document.querySelector('input[name="rating"]:checked');
+            if (activeRadio) {
+                updateStars(parseInt(activeRadio.value));
+            }
+        });
+    }
+});
+</script>
+@endpush
