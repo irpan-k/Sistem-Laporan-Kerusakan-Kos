@@ -40,6 +40,10 @@ Route::prefix('penghuni')->middleware(['auth', 'role:penghuni'])->name('penghuni
     Route::get('/laporan/{laporan}', [\App\Http\Controllers\LaporanController::class, 'showPenghuni'])->name('laporan.show');
     Route::get('/riwayat', [\App\Http\Controllers\LaporanController::class, 'riwayatPenghuni'])->name('riwayat');
     Route::post('/laporan/{laporan}/feedback', [\App\Http\Controllers\FeedbackController::class, 'simpan'])->name('laporan.feedback');
+
+    // Profil Penghuni (SPEC.md Bagian 8.2 & 10.4 Halaman 10)
+    Route::get('/profil', [\App\Http\Controllers\ProfilController::class, 'penghuni'])->name('profil');
+    Route::post('/profil', [\App\Http\Controllers\ProfilController::class, 'updatePenghuni'])->name('profil.update');
 });
 
 // =========================================================================
@@ -67,6 +71,11 @@ Route::prefix('admin')->middleware(['auth', 'role:admin'])->name('admin.')->grou
     // CRUD Penghuni + lihat kamar penghuni
     Route::get('/penghuni/{penghuni}/kamar', [\App\Http\Controllers\PenghuniController::class, 'kamar'])->name('penghuni.kamar');
     Route::resource('penghuni', \App\Http\Controllers\PenghuniController::class)->except(['show']);
+
+    // 8.3 Analitik & Profil Admin (SPEC.md Bagian 8.3, 10.4 Halaman 18 & 24)
+    Route::get('/analitik', [\App\Http\Controllers\AnalitikController::class, 'index'])->name('analitik');
+    Route::get('/profil', [\App\Http\Controllers\ProfilController::class, 'admin'])->name('profil');
+    Route::post('/profil', [\App\Http\Controllers\ProfilController::class, 'updateAdmin'])->name('profil.update');
 });
 
 // =========================================================================
@@ -81,6 +90,10 @@ Route::prefix('teknisi')->middleware(['auth', 'role:teknisi'])->name('teknisi.')
     Route::post('/tugas/{laporan}/catatan', [\App\Http\Controllers\PerbaikanController::class, 'simpanCatatan'])->name('tugas.catatan');
     Route::post('/tugas/{laporan}/selesai', [\App\Http\Controllers\PerbaikanController::class, 'selesai'])->name('tugas.selesai');
     Route::get('/riwayat', [\App\Http\Controllers\PerbaikanController::class, 'riwayat'])->name('riwayat');
+
+    // Profil Teknisi (SPEC.md Bagian 8.4 & 10.4 Halaman 24)
+    Route::get('/profil', [\App\Http\Controllers\ProfilController::class, 'teknisi'])->name('profil');
+    Route::post('/profil', [\App\Http\Controllers\ProfilController::class, 'updateTeknisi'])->name('profil.update');
 });
 
 // =========================================================================
