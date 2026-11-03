@@ -14,7 +14,7 @@
             <span class="notif-badge-count">{{ $notifBelumDibaca }}</span>
         @endif
     </button>
-    <div class="dropdown-menu dropdown-menu-end shadow-sm border-0 p-0" aria-labelledby="dropdownNotifikasi" style="width: 320px; background-color: var(--bg-kartu); border: 1px solid var(--border-kartu) !important; border-radius: 10px; overflow: hidden;">
+    <div class="dropdown-menu dropdown-menu-end shadow-sm border-0 p-0" aria-labelledby="dropdownNotifikasi" style="width: 320px; max-width: 90vw; background-color: var(--bg-kartu); border: 1px solid var(--border-kartu) !important; border-radius: 10px; overflow: hidden;">
         <div class="p-3 border-bottom d-flex justify-content-between align-items-center" style="border-color: var(--border-kartu) !important; background-color: rgba(111, 79, 56, 0.04);">
             <strong style="color: var(--teks-judul); font-size: 0.95rem;">Notifikasi</strong>
             @if ($notifBelumDibaca > 0)

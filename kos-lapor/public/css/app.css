@@ -404,6 +404,20 @@ h1, .h1 {
     background-color: var(--btn-aksen-hover) !important;
 }
 
+/* Tombol Cokelat (SPEC.md Bagian 10.4 Halaman 2) */
+.btn-cokelat {
+    background-color: var(--sidebar-bg) !important;
+    border-color: var(--sidebar-bg) !important;
+    color: #FFFFFF !important;
+}
+
+.btn-cokelat:hover,
+.btn-cokelat:focus {
+    background-color: var(--sidebar-hover) !important;
+    border-color: var(--sidebar-hover) !important;
+    color: #FFFFFF !important;
+}
+
 /* ==========================================================================
    Tabel
    ========================================================================== */
@@ -603,6 +617,17 @@ h1, .h1 {
     background-color: #F8E3DD;
     border: 1px solid #D89887;
     color: #8C2F1A;
+    border-radius: 8px;
+    padding: 0.85rem 1.15rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.925rem;
+}
+
+/* Alert Oranye (SPEC.md Bagian 10.4 Halaman 2) */
+.alert-kos-oranye {
+    background-color: #FCEFD9;
+    border: 1px solid var(--btn-utama);
+    color: var(--teks-judul);
     border-radius: 8px;
     padding: 0.85rem 1.15rem;
     margin-bottom: 1.25rem;

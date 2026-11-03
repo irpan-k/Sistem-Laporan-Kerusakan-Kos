@@ -138,7 +138,7 @@
             </div>
             <div class="card-body kos-card-body p-0">
                 <div class="table-responsive">
-                    <table class="table kos-table mb-0">
+                    <table class="table-kos">
                         <thead>
                             <tr>
                                 <th style="width: 130px;">Kode</th>

@@ -26,11 +26,18 @@
 
         <!-- Sidebar Utama -->
         <aside class="app-sidebar" id="appSidebar">
-            <!-- Brand -->
-            <a href="{{ url('/') }}" class="sidebar-brand">
-                <span class="badge-brand">KOS</span>
-                <span>Sistem Laporan</span>
-            </a>
+            <!-- Brand & Mobile Close -->
+            <div class="d-flex align-items-center justify-content-between">
+                <a href="{{ url('/') }}" class="sidebar-brand flex-grow-1">
+                    <span class="badge-brand">KOS</span>
+                    <span>Sistem Laporan</span>
+                </a>
+                <button type="button" class="btn text-white d-md-none p-2 border-0 me-2" onclick="toggleSidebar()" aria-label="Tutup Menu">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
 
             <!-- Menu Sesuai Peran (SPEC.md Bagian 10.3) -->
             @if ($currentRole === 'admin')
@@ -50,8 +57,14 @@
                                 <a href="{{ url('/admin/profil') }}" class="text-white text-decoration-none">
                                     {{ $currentName }}
                                 </a>
+                            @elseif ($currentRole === 'teknisi')
+                                <a href="{{ url('/teknisi/profil') }}" class="text-white text-decoration-none">
+                                    {{ $currentName }}
+                                </a>
                             @else
-                                {{ $currentName }}
+                                <a href="{{ url('/penghuni/profil') }}" class="text-white text-decoration-none">
+                                    {{ $currentName }}
+                                </a>
                             @endif
                         </div>
                         <span class="user-role-badge">{{ ucfirst($currentRole) }}</span>

@@ -80,7 +80,7 @@
             </div>
             <div class="card-body kos-card-body p-0">
                 <div class="table-responsive">
-                    <table class="table kos-table mb-0">
+                    <table class="table-kos">
                         <thead>
                             <tr>
                                 <th>Status</th>
@@ -111,7 +111,7 @@
             </div>
             <div class="card-body kos-card-body p-0">
                 <div class="table-responsive">
-                    <table class="table kos-table mb-0">
+                    <table class="table-kos">
                         <thead>
                             <tr>
                                 <th>Tingkat Prioritas</th>
@@ -146,7 +146,7 @@
             </div>
             <div class="card-body kos-card-body p-0">
                 <div class="table-responsive">
-                    <table class="table kos-table mb-0">
+                    <table class="table-kos">
                         <thead>
                             <tr>
                                 <th>Kategori Fasilitas</th>
