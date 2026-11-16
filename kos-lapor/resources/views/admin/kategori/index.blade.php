@@ -21,7 +21,7 @@
                     <th style="width: 70px; text-align: center;">No</th>
                     <th>Nama Kategori</th>
                     <th style="width: 170px; text-align: center;">Jumlah Laporan</th>
-                    <th style="width: 180px; text-align: center;">Aksi</th>
+                    <th style="width: 180px; text-align: center; white-space: nowrap;">Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -36,20 +36,22 @@
                                 {{ $kat->laporan_count }} laporan
                             </span>
                         </td>
-                        <td class="text-center">
-                            <button type="button" class="btn btn-sm btn-outline-utama me-1" 
-                                    data-bs-toggle="modal" 
-                                    data-bs-target="#modalEditKategori{{ $kat->id }}">
-                                Edit
-                            </button>
-                            <form action="{{ route('admin.kategori.destroy', $kat->id) }}" method="POST" class="d-inline">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-sm btn-outline-danger" 
-                                        onclick="return confirm('Apakah Anda yakin ingin menghapus kategori {{ $kat->nama_kategori }}?')">
-                                    Hapus
+                        <td class="text-center td-aksi">
+                            <div class="btn-group-aksi">
+                                <button type="button" class="btn btn-sm btn-outline-utama" 
+                                        data-bs-toggle="modal" 
+                                        data-bs-target="#modalEditKategori{{ $kat->id }}">
+                                    Edit
                                 </button>
-                            </form>
+                                <form action="{{ route('admin.kategori.destroy', $kat->id) }}" method="POST" class="d-inline m-0">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" 
+                                            onclick="return confirm('Apakah Anda yakin ingin menghapus kategori {{ $kat->nama_kategori }}?')">
+                                        Hapus
+                                    </button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
 

@@ -225,7 +225,7 @@
                     <div class="mb-3">
                         <div class="fw-semibold mb-2" style="color: var(--teks-judul);">Tindakan Verifikasi:</div>
                         <div class="d-flex gap-2">
-                            <form action="{{ route('admin.laporan.verifikasi', $laporan->id) }}" method="POST" class="flex-grow-1">
+                            <form action="{{ route('admin.laporan.verifikasi', $laporan->id) }}" method="POST" class="flex-grow-1 m-0">
                                 @csrf
                                 <button type="submit" class="btn btn-utama w-100 py-2" onclick="return confirm('Verifikasi laporan ini?')">
                                     Verifikasi Laporan

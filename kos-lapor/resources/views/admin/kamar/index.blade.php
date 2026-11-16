@@ -30,7 +30,7 @@
                     <option value="Maintenance" {{ request('status_kamar') === 'Maintenance' ? 'selected' : '' }}>Maintenance</option>
                 </select>
             </div>
-            <div class="col-md-2 d-flex gap-1">
+            <div class="col-md-2 d-flex gap-2">
                 <button type="submit" class="btn btn-utama w-100" title="Cari">
                     Filter
                 </button>
@@ -55,7 +55,7 @@
                     <th>Tipe Kamar</th>
                     <th style="width: 140px;">Status</th>
                     <th>Penghuni Saat Ini</th>
-                    <th style="width: 150px; text-align: center;">Aksi</th>
+                    <th style="width: 160px; text-align: center; white-space: nowrap;">Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -89,18 +89,20 @@
                                 <span class="text-muted">-</span>
                             @endif
                         </td>
-                        <td class="text-center">
-                            <a href="{{ route('admin.kamar.edit', $item->id) }}" class="btn btn-sm btn-outline-utama me-1">
-                                Edit
-                            </a>
-                            <form action="{{ route('admin.kamar.destroy', $item->id) }}" method="POST" class="d-inline">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-sm btn-outline-danger" 
-                                        onclick="return confirm('Apakah Anda yakin ingin menghapus kamar {{ $item->nomor_kamar }}?')">
-                                    Hapus
-                                </button>
-                            </form>
+                        <td class="text-center td-aksi">
+                            <div class="btn-group-aksi">
+                                <a href="{{ route('admin.kamar.edit', $item->id) }}" class="btn btn-sm btn-outline-utama">
+                                    Edit
+                                </a>
+                                <form action="{{ route('admin.kamar.destroy', $item->id) }}" method="POST" class="d-inline m-0">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" 
+                                            onclick="return confirm('Apakah Anda yakin ingin menghapus kamar {{ $item->nomor_kamar }}?')">
+                                        Hapus
+                                    </button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 @empty

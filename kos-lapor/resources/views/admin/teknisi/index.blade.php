@@ -83,11 +83,13 @@
                                 <span class="badge bg-secondary text-white px-2 py-1">Nonaktif</span>
                             @endif
                         </td>
-                        <td class="text-center">
+                        <td class="text-center td-aksi">
                             {{-- Sesuai Bagian 6.8 & 10.4 Poin 17: Teknisi tidak dihapus, hanya diedit statusnya --}}
-                            <a href="{{ route('admin.teknisi.edit', $item->id) }}" class="btn btn-sm btn-outline-utama">
-                                Edit
-                            </a>
+                            <div class="btn-group-aksi">
+                                <a href="{{ route('admin.teknisi.edit', $item->id) }}" class="btn btn-sm btn-outline-utama">
+                                    Edit
+                                </a>
+                            </div>
                         </td>
                     </tr>
                 @empty

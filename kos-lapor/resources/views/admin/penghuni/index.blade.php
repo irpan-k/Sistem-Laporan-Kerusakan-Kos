@@ -42,7 +42,7 @@
                     <th style="width: 140px;">No. HP</th>
                     <th style="width: 160px;">Kamar Dihuni</th>
                     <th style="width: 130px; text-align: center;">Jumlah Laporan</th>
-                    <th style="width: 150px; text-align: center;">Aksi</th>
+                    <th style="width: 160px; text-align: center; white-space: nowrap;">Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -69,18 +69,20 @@
                                 {{ $item->laporan_count }} laporan
                             </span>
                         </td>
-                        <td class="text-center">
-                            <a href="{{ route('admin.penghuni.edit', $item->id) }}" class="btn btn-sm btn-outline-utama me-1">
-                                Edit
-                            </a>
-                            <form action="{{ route('admin.penghuni.destroy', $item->id) }}" method="POST" class="d-inline">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-sm btn-outline-danger" 
-                                        onclick="return confirm('Apakah Anda yakin ingin menghapus penghuni {{ $item->user->nama ?? '' }}? Tindakan ini akan mengosongkan kembali kamarnya.')">
-                                    Hapus
-                                </button>
-                            </form>
+                        <td class="text-center td-aksi">
+                            <div class="btn-group-aksi">
+                                <a href="{{ route('admin.penghuni.edit', $item->id) }}" class="btn btn-sm btn-outline-utama">
+                                    Edit
+                                </a>
+                                <form action="{{ route('admin.penghuni.destroy', $item->id) }}" method="POST" class="d-inline m-0">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" 
+                                            onclick="return confirm('Apakah Anda yakin ingin menghapus penghuni {{ $item->user->nama ?? '' }}? Tindakan ini akan mengosongkan kembali kamarnya.')">
+                                        Hapus
+                                    </button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 @empty

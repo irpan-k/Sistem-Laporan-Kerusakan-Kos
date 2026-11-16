@@ -465,6 +465,34 @@ h1, .h1 {
 }
 
 /* ==========================================================================
+   Tombol Aksi dalam Tabel
+   ========================================================================== */
+.btn-group-aksi {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.btn-group-aksi > form {
+    margin: 0;
+    display: inline-flex;
+}
+
+.td-aksi {
+    white-space: nowrap;
+}
+
+/* Fallback: Pastikan tombol atau form aksi di dalam tabel selalu berjarak */
+.table-kos td .btn + .btn,
+.table-kos td .btn + form,
+.table-kos td form + .btn,
+.table-kos td form + form {
+    margin-left: 0.5rem;
+}
+
+/* ==========================================================================
    Lencana Status & Prioritas (Badges)
    ========================================================================== */
 .badge-status,

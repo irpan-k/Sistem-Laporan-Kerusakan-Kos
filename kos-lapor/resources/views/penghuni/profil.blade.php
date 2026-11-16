@@ -119,11 +119,16 @@
                     </div>
 
                     <div class="d-flex justify-content-between align-items-center">
-                        <a href="{{ route('penghuni.dashboard') }}" class="btn btn-sekunder">
-                            Batal
-                        </a>
-                        <button type="submit" class="btn btn-primary btn-utama">
-                            Simpan Perubahan
+                        <div class="d-flex gap-2">
+                            <a href="{{ route('penghuni.dashboard') }}" class="btn btn-sekunder">
+                                Batal
+                            </a>
+                            <button type="submit" class="btn btn-primary btn-utama">
+                                Simpan Perubahan
+                            </button>
+                        </div>
+                        <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalLogout">
+                            Logout
                         </button>
                     </div>
                 </form>

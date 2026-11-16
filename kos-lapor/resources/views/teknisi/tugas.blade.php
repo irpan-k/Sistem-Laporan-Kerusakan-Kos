@@ -125,7 +125,7 @@
 
                 <div class="d-flex justify-content-end gap-2 pt-2 border-top" style="border-color: var(--border-kartu) !important;">
                     @if ($tugas->status === \App\Support\StatusLaporan::TEKNISI_DITUGASKAN)
-                        <form action="{{ route('teknisi.tugas.mulai', $tugas->id) }}" method="POST" class="d-inline">
+                        <form action="{{ route('teknisi.tugas.mulai', $tugas->id) }}" method="POST" class="d-inline m-0">
                             @csrf
                             <button type="submit" class="btn btn-sm btn-utama" onclick="return confirm('Mulai perbaikan sekarang?')">
                                 Mulai Perbaikan
