@@ -61,23 +61,62 @@
                 </div>
             </div>
 
-            <!-- Kolom Ilustrasi Kanan -->
+            <!-- Kolom Kanan: Carousel Gambar Fasilitas Berganti Otomatis -->
             <div class="col-lg-6">
-                <div class="p-4 rounded-4 shadow-sm text-center d-flex flex-column align-items-center justify-content-center" 
-                     style="background-color: var(--bg-kartu); border: 2px dashed var(--btn-aksen); min-height: 280px;">
-                    <div class="d-flex gap-3 mb-3 justify-content-center flex-wrap">
-                        <span class="badge p-2 px-3 rounded-pill" style="background-color: #F8E8D2; color: var(--teks-judul); font-size: 0.85rem;">❄️ AC / HVAC</span>
-                        <span class="badge p-2 px-3 rounded-pill" style="background-color: #F8E8D2; color: var(--teks-judul); font-size: 0.85rem;">🚰 Plumbing Air</span>
-                        <span class="badge p-2 px-3 rounded-pill" style="background-color: #F8E8D2; color: var(--teks-judul); font-size: 0.85rem;">⚡ Listrik</span>
-                        <span class="badge p-2 px-3 rounded-pill" style="background-color: #F8E8D2; color: var(--teks-judul); font-size: 0.85rem;">📷 Foto Kerusakan</span>
-                    </div>
-                    <div class="p-3 rounded-3 w-100" style="background-color: #F8EFE4; border: 1px solid var(--border-kartu);">
-                        <p class="fw-bold mb-1" style="color: var(--teks-judul); font-size: 1rem;">
-                            Ilustrasi Fasilitas: AC / Air / Listrik / Foto Kerusakan
-                        </p>
-                        <p class="small text-muted mb-0">
-                            Cukup ambil foto kerusakan melalui ponsel Anda, pilih kategori kamar, dan teknisi siap menangani keluhan.
-                        </p>
+                <div class="position-relative p-1">
+                    <div id="carouselHeroFasilitas" class="carousel slide shadow-lg rounded-4 overflow-hidden border" data-bs-ride="carousel" data-bs-interval="4000" style="border-color: var(--border-kartu) !important; background-color: var(--bg-kartu);">
+
+                        <!-- Item Gambar yang Berganti-ganti -->
+                        <div class="carousel-inner">
+                            <!-- Slide 1: AC Rusak -->
+                            <div class="carousel-item active">
+                                <div class="position-relative">
+                                    <img src="{{ asset('images/ac-rusak.jpg') }}" class="d-block w-100" alt="Kerusakan AC Kamar" style="height: 350px; object-fit: cover;">
+                                    <div class="carousel-caption d-block text-start p-3" style="background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(45, 30, 20, 0.88) 100%); bottom: 0; left: 0; right: 0; padding-bottom: 18px !important; padding-left: 20px !important;">
+                                        <span class="badge px-2 py-1 mb-1 rounded-pill" style="background-color: var(--btn-utama); font-size: 0.75rem;">❄️ AC &amp; Sirkulasi</span>
+                                        <h5 class="fw-bold mb-1 text-white">Kerusakan AC &amp; Pendingin Kamar</h5>
+                                        <p class="small text-white-50 mb-0 d-none d-sm-block">Laporkan AC bocor, kurang dingin, atau berisik agar segera ditangani teknisi.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Slide 2: Atap Bocor -->
+                            <div class="carousel-item">
+                                <div class="position-relative">
+                                    <img src="{{ asset('images/atap-bocor.jpg') }}" class="d-block w-100" alt="Kebocoran Atap & Plafon" style="height: 350px; object-fit: cover;">
+                                    <div class="carousel-caption d-block text-start p-3" style="background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(45, 30, 20, 0.88) 100%); bottom: 0; left: 0; right: 0; padding-bottom: 18px !important; padding-left: 20px !important;">
+                                        <span class="badge px-2 py-1 mb-1 rounded-pill" style="background-color: var(--btn-utama); font-size: 0.75rem;">🏠 Bangunan &amp; Plafon</span>
+                                        <h5 class="fw-bold mb-1 text-white">Kebocoran Atap &amp; Plafon Kos</h5>
+                                        <p class="small text-white-50 mb-0 d-none d-sm-block">Penanganan cepat rembesan air hujan dan kerusakan struktur kamar.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Slide 3: Perbaikan Kran Air -->
+                            <div class="carousel-item">
+                                <div class="position-relative">
+                                    <img src="{{ asset('images/perbaikan-kran.webp') }}" class="d-block w-100" alt="Perbaikan Kran & Saluran Air" style="height: 350px; object-fit: cover;">
+                                    <div class="carousel-caption d-block text-start p-3" style="background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(45, 30, 20, 0.88) 100%); bottom: 0; left: 0; right: 0; padding-bottom: 18px !important; padding-left: 20px !important;">
+                                        <span class="badge px-2 py-1 mb-1 rounded-pill" style="background-color: var(--btn-utama); font-size: 0.75rem;">🚰 Sanitasi &amp; Pipa</span>
+                                        <h5 class="fw-bold mb-1 text-white">Perbaikan Kran &amp; Saluran Air</h5>
+                                        <p class="small text-white-50 mb-0 d-none d-sm-block">Teknisi siap menangani kran macet, pipa bocor, dan saluran air tersumbat.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Navigasi Panah Kiri -->
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselHeroFasilitas" data-bs-slide="prev" style="width: 12%;">
+                            <span class="carousel-control-prev-icon rounded-circle p-3" aria-hidden="true" style="background-color: rgba(111, 79, 56, 0.7); background-size: 50%;"></span>
+                            <span class="visually-hidden">Sebelumnya</span>
+                        </button>
+
+                        <!-- Tombol Navigasi Panah Kanan -->
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselHeroFasilitas" data-bs-slide="next" style="width: 12%;">
+                            <span class="carousel-control-next-icon rounded-circle p-3" aria-hidden="true" style="background-color: rgba(111, 79, 56, 0.7); background-size: 50%;"></span>
+                            <span class="visually-hidden">Selanjutnya</span>
+                        </button>
+
                     </div>
                 </div>
             </div>
