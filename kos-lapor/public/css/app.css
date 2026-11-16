@@ -493,6 +493,56 @@ h1, .h1 {
 }
 
 /* ==========================================================================
+   Paginasi (Pagination)
+   ========================================================================== */
+.pagination {
+    margin-bottom: 0;
+    gap: 0.25rem;
+}
+
+.pagination .page-item .page-link {
+    color: var(--teks-judul);
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-kartu);
+    border-radius: 6px;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.15s ease-in-out;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--btn-utama) !important;
+    border-color: var(--btn-utama) !important;
+    color: #FFFFFF !important;
+    font-weight: 600;
+}
+
+.pagination .page-item .page-link:hover {
+    background-color: #F8EFE4;
+    border-color: var(--btn-aksen);
+    color: var(--btn-utama);
+}
+
+.pagination .page-item.disabled .page-link {
+    color: var(--teks-muted);
+    background-color: rgba(253, 246, 238, 0.4);
+    border-color: var(--border-kartu);
+    opacity: 0.6;
+}
+
+/* Keamanan: batasi ukuran SVG di dalam paginasi agar tidak pernah membesar */
+.pagination svg,
+nav[role="navigation"] svg {
+    width: 1rem !important;
+    height: 1rem !important;
+    max-width: 1rem !important;
+    max-height: 1rem !important;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* ==========================================================================
    Lencana Status & Prioritas (Badges)
    ========================================================================== */
 .badge-status,
